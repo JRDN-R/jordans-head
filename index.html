@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f9f9">
 <title>Jordan’s Head</title>
-<meta name="description" content="Spin an interactive 3D head to explore sinus pressure, Eustachian tube swelling and the eardrum.">
+<meta name="description" content="Follow a looping 3D tour of the sinuses, Eustachian tube and eardrum, or pause to explore the model.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jordan’s Head">
 <meta property="og:description" content="Explore how sinus pressure and the middle ear are connected in three animated 3D cutaways.">
@@ -34,24 +34,39 @@ button[aria-pressed=true] svg{color:#fff}
 #pointers text{font-size:clamp(12px,3.45vw,16px);font-weight:600;fill:#153743;letter-spacing:-.018em}
 #pointers .cancel{stroke:var(--back);stroke-linejoin:round;stroke-width:5px;paint-order:stroke}
 footer{width:min(100%,720px);align-self:end;margin:auto;display:grid;justify-items:center;text-align:center;padding:0 var(--side);touch-action:none}
-#words{min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#words{min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 h1,p{margin:0}
 h1{font-size:clamp(22px,5.45vw,31px);font-weight:650;letter-spacing:-.035em;line-height:1.14}
 p{max-width:57ch;margin-top:9px;color:var(--soft);font-size:clamp(15px,3.81vw,18px);line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
 b{font-weight:600;color:var(--blue)}
-#hint{display:flex;align-items:center;gap:7px;font-size:clamp(12px,3.18vw,14px);line-height:1.25;color:#506d76;margin-top:13px;white-space:nowrap}
-#hint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-#hint i{width:3px;height:3px;border-radius:50%;background:#78929b;margin:0 1px}
+
+#transport{display:flex;width:min(100%,330px);align-items:center;gap:17px;margin:10px auto 0}
+#transport button{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#fff;box-shadow:0 2px 7px #09303a0d;border:1px solid #d7e4e6}
+#transport button svg{width:23px;height:23px;stroke-width:1.8}
+#transport #play{background:var(--blue);border:1px solid #076c70}
+#play svg{color:white;fill:currentColor;stroke:none}
+#play[data-running=true] .start,#play[data-running=false] .stop{display:none}
+#transport button:active{transform:scale(.91)}
+#track{flex:1;display:flex;gap:5px;align-items:center}
+#track i{display:block;flex:1;height:5px;border-radius:7px;overflow:hidden;background:#d2e2e4}
+#track span{display:block;width:100%;height:100%;background:#087e7e;border-radius:6px;transform-origin:0 50%;transform:scaleX(0)}
+#track i.active{background:#afcfce}
+@media(max-width:359px){#transport{gap:13px}}
+@media(max-height:710px){#transport{margin-top:6px}#transport button{width:44px;height:44px;flex-basis:44px}}
+@media(max-height:520px) and (orientation:landscape){
+ #transport{gap:10px;margin:14px 0 0;width:100%}
+ #transport button{width:44px;height:44px;flex-basis:44px}
+}
 #failure{display:none;padding:20px;font-size:17px;margin-top:10vh;text-align:center}
-@media(min-width:750px) and (min-height:701px){main{padding-top:max(23px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}#words{min-height:104px}}
-@media(max-width:359px){:root{--side:9px}button{font-size:12px;gap:4px}button svg{width:18px}#hint{font-size:11px;gap:5px}p{font-size:14px}}
-@media(max-height:710px){main{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}h1{font-size:22px}#hint{margin-top:7px}#words{min-height:94px}p{font-size:14px;line-height:1.32;margin-top:6px}}
+@media(min-width:750px) and (min-height:701px){main{padding-top:max(23px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}#words{min-height:96px}}
+@media(max-width:359px){:root{--side:9px}button{font-size:12px;gap:4px}button svg{width:18px}p{font-size:14px}}
+@media(max-height:710px){main{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}h1{font-size:22px}#words{min-height:91px}p{font-size:14px;line-height:1.32;margin-top:6px}}
 @media(max-height:520px) and (orientation:landscape){
  main{grid-template-columns:minmax(0,1fr) clamp(218px,32vw,335px);grid-template-rows:auto minmax(0,1fr);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
  nav{grid-column:1/-1;grid-row:1;height:48px;max-width:460px}
  button{height:auto;font-size:14px}button svg{width:21px}
  #stage{grid-column:1;grid-row:2}footer{grid-column:2;grid-row:2;text-align:left;align-self:center;justify-items:start;padding:0 12px 0 7px}
- #words{align-items:flex-start}#hint{font-size:11px;gap:5px;white-space:normal;flex-wrap:wrap}
+ #words{align-items:flex-start}
  h1{font-size:clamp(18px,2.5vw,24px)}p{font-size:clamp(13px,1.65vw,16px)}
  #pointers text{font-size:12px}
 }
@@ -71,8 +86,12 @@ b{font-weight:600;color:var(--blue)}
 <noscript>Open this file in a browser or HTML viewer that runs JavaScript to use the 3D model.</noscript>
 </div>
 <footer>
-<div id="words" aria-live="polite" aria-atomic="true"><h1>Jordan’s Head</h1><p>Start with <b>Sinuses</b> to see how a respiratory infection can affect the right ear.</p></div>
-<div id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8.4C3.5 9.1 2 10.3 2 12c0 2.5 4.5 4.5 10 4.5S22 14.5 22 12c0-1.8-2.1-3.3-5.2-4M5.6 5.6l2.7 2.6-2.8 2.9M12 3v18"/></svg>Drag to spin<i></i><span>Tap a view to zoom in</span></div>
+<div id="words" aria-live="off" aria-atomic="true"><h1>Jordan’s Head</h1><p>Follow the three views or drag the model to explore it at your own pace.</p></div>
+<div id="transport" role="group" aria-label="Tour controls">
+ <button id="play" aria-label="Pause tour" title="Pause tour" data-running="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="stop"><rect x="5" y="4" width="5" height="16" rx="1.3"/><rect x="14" y="4" width="5" height="16" rx="1.3"/></g><path class="start" d="M6 4.7c0-1.15 1.25-1.9 2.25-1.3l12.1 7.35c.95.57.95 1.93 0 2.5l-12.1 7.35c-1 .6-2.25-.15-2.25-1.3z"/></svg></button>
+ <div id="track" aria-hidden="true"><i><span></span></i><i><span></span></i><i><span></span></i></div>
+ <button id="center" aria-label="Back to center" title="Back to center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4m0 13v4M1.5 12h4m13 0h4"/></svg></button>
+</div>
 </footer>
 </main>
 <!--
@@ -187,7 +206,7 @@ function makeSinuses(){
   const side=Math.sign(c[0]),center=V(...c),rim=V(-side*Math.sin(b),0,Math.cos(b)),normal=V(side*Math.cos(b),0,Math.sin(b)),up=V(0,1,0);
   const axes=[rim.clone().multiplyScalar(Math.cos(roll)).addScaledVector(up,Math.sin(roll)),up.clone().multiplyScalar(Math.cos(roll)).addScaledVector(rim,-Math.sin(roll))];
   let meshes=[];
-  const focus=name==='frontal'&&side<0;
+  const focus=name==='frontal';
   const group=new T.Group();root.add(group);group.name=name+(side<0?' R':' L');group.position.copy(center);
   const sp=(v,p)=>Math.sign(v)*Math.pow(Math.abs(v),p);
   function shape(a,rho,depth){
@@ -222,54 +241,80 @@ function makeSinuses(){
   const edge=add(geo(8,n,(u,v)=>shape(v*tau,.935+.077*u,-.005-.032*u+.048*Math.sin(u*pi))),0xffebc8,.48);
   parts.push({group,name,side,meshes,cavity,inside,focus});
   if(focus){
-    // The fluid level follows the descending wall of the forehead cavity.
+    // Clip the fluid to the inner contour as the swollen lining changes shape.
     const g=new T.Group();g.name='Retained mucus';group.add(g);
-    let gold=new T.MeshStandardMaterial({color:0xf3ad31,roughness:.25,side:T.DoubleSide,emissive:0x501900});
-    const pool=new T.Mesh(geo(17,32,(a,b)=>V(a,b,0)),gold);g.add(pool);
-    const line=new T.Mesh(geo(2,32,(a,b)=>V(a,b,0)),new T.MeshStandardMaterial({color:0xffdf73,roughness:.17,side:T.DoubleSide,emissive:0x713c00}));g.add(line);
-    const drops=Array.from({length:4},(_,i)=>{
-       let m=new T.Mesh(new T.SphereGeometry(1,12,10),new T.MeshStandardMaterial({color:0xffed99,roughness:.18}));g.add(m);return m;
-    });
-    const borders=[];
-    for(let i=0;i<=500;i++){const q=shape(tau*i/500,.654,-.02);borders.push([q.y,q.dot(rim)])}
-    const bottom=Math.min(...borders.map(p=>p[0]))+.004;
-    function range(y){
-     let lo=10,hi=-10;
-     for(let i=1;i<borders.length;i++){
-      const a=borders[i-1],b=borders[i];
-      if((a[0]<y)!==(b[0]<y)){const x=a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);lo=Math.min(lo,x);hi=Math.max(hi,x)}
-     }
-     return [lo,hi]
+    const phase=side<0?0:1.76, cols=38, rows=20;
+    function film(geometry,material){
+      material.forceSinglePass=true;
+      const m=new T.Mesh(geometry,material);
+      m.frustumCulled=false;g.add(m);return m
     }
-    parts.at(-1).animate=(fill,t,alpha)=>{
-     g.visible=fill>.012&&alpha>.1;
-     if(!g.visible)return;
-     const level=bottom+fill*r[1]*.79, wave=.008*fill; 
-     for(const s of [pool,line]){
-       const geom=s.geometry,att=geom.attributes.position,rows=s===pool?17:2;
-       s.material.transparent=alpha<.999;s.material.opacity=alpha;
-       for(let j=0;j<=rows;j++){
-        let y=level-(s===line?.011*fill*(1-j/rows):(1-j/rows)*(level-bottom)),[l,h]=range(y);
-        for(let i=0;i<=32;i++){
-          let w=i/32,d=(s===line?.073:.059)+.009*Math.sin(w*pi)*j/rows;
-          let q=rim.clone().multiplyScalar(l+(h-l)*w).addScaledVector(normal,d);
-          q.y=y+wave*j/rows*Math.sin(t*2+4*w)*Math.sin(pi*w);
-          att.setXYZ(j*33+i,q.x,q.y,q.z)
+    const pool=film(geo(rows,cols,(a,b)=>V(a,b,0),(a,b)=>{
+      // The thickest part looks deeper green. The upper meniscus catches light.
+      const q=.42*Math.pow(a,1.5)+.39*Math.sin(Math.PI*b)*Math.pow(a,.41)
+        +.09*Math.sin(13*b+5*a+phase)*Math.cos(6*a+phase)+.075;
+      const glint=.13*Math.exp(-Math.pow((b-.27)/.17,2)-Math.pow((a-.83)/.13,2));
+      return [.031+.137*q+glint,.154+.34*q+glint,.019+.041*q+glint*.7];
+    }),new T.MeshStandardMaterial({vertexColors:true,emissive:0x0f2503,roughness:.29,side:T.DoubleSide}));
+    const line=film(geo(3,cols,(a,b)=>V(a,b,0),(a,b)=>{
+      const v=.28+.25*Math.sin(b*pi)+.39*Math.sin(a*pi)+.22*Math.pow(Math.sin(3*pi*b+phase),6);
+      return [v*.55,v*.82,v*.23];
+    }),new T.MeshStandardMaterial({vertexColors:true,roughness:.27,side:T.DoubleSide}));
+    const dots=new T.MeshStandardMaterial({color:0xd1ee82,roughness:.15});
+    const drops=Array.from({length:4},()=>film(new T.SphereGeometry(1,12,9),dots));
+    const border=[];
+    for(let i=0;i<=340;i++){const q=shape(tau*i/340,1,0);border.push([q.y,q.dot(rim)])}
+    const low=Math.min(...border.map(p=>p[0]))+.002;
+    const span=Math.max(...border.map(p=>p[0]))-low;
+    function range(y){
+      let lo=Infinity,hi=-Infinity;
+      for(let i=1;i<border.length;i++){
+        const a=border[i-1],b=border[i];
+        if((a[0]<y)!==(b[0]<y)){
+          const x=a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);
+          lo=Math.min(lo,x);hi=Math.max(hi,x)
         }
-       }
-       att.needsUpdate=true;geom.computeVertexNormals();s.frustumCulled=false;
-     }
-     drops.forEach((mesh,i)=>{
-       let f=(i*.27+t*.113)%1, y=bottom+f*(level-bottom)*.92,[l,h]=range(y);
-       mesh.position.copy(rim).multiplyScalar(l+(h-l)*(.2+(.433*i)% .64)).addScaledVector(normal,.068);mesh.position.y=y;
-       mesh.scale.setScalar((.009+.008*(i%2))*Math.sin(f*pi)*fill)
-     });
+      }
+      return [lo,hi]
+    }
+    const depth=(w,f)=>-.006+.017*Math.sin(w*pi)*Math.sin(f*1.56);
+    const tilt=(w,t)=>Math.sin(w*pi)*(.0048*Math.sin(2.3*t+5.6*w+phase)+.0029*Math.cos(3.7*t-7*w));
+    const scale=side<0?.663:.505;
+    parts.at(-1).animate=(fill,t,alpha,swelling)=>{
+      g.visible=fill>.005&&alpha>.01;
+      if(!g.visible)return;
+      for(const m of [pool.material,line.material,dots]){
+        if(m.transparent!==(alpha<.999)){
+          m.transparent=alpha<.999;m.depthWrite=!m.transparent;m.needsUpdate=true
+        }
+        m.opacity=alpha;
+      }
+      const rho=.844-.195*swelling, height=fill*span*scale;
+      for(const s of [pool,line]){
+        const geom=s.geometry,att=geom.attributes.position,n=s===pool?rows:3;
+        for(let j=0;j<=n;j++){
+          const f=s===pool?j/n:1-.049*(1-j/n), y=low+f*height,[l,h]=range(y);
+          for(let i=0;i<=cols;i++){
+            const w=i/cols,d=depth(w,f)+(s===line?.0028:0);
+            const x=(l+(h-l)*w)*rho;
+            att.setXYZ(j*(cols+1)+i,rim.x*x+normal.x*d,y*rho+tilt(w,t)*f*fill,rim.z*x+normal.z*d);
+          }
+        }
+        att.needsUpdate=true;geom.computeVertexNormals()
+      }
+      drops.forEach((mesh,i)=>{
+        const f=.11+.8*((phase*.3+i*.278+t*.098)%1),y=low+f*height,[l,h]=range(y);
+        const w=.22+((.384*i+phase*.1)%.6)+.019*Math.sin(t*1.8+i);
+        mesh.position.copy(rim).multiplyScalar((l+(h-l)*w)*rho).addScaledVector(normal,depth(w,f)+.002);
+        mesh.position.y=y*rho+tilt(w,t)*f*fill;
+        mesh.scale.setScalar((.006+.006*(i%2))*Math.sin((f-.11)*pi/.8)*fill)
+      });
     }
   }
  }
  for(let s of [-1,1]){
-  shaped([s*.378,2.36,1.98],[.345,.347,.186],.90,.96,1.87,'frontal',-.12);
-  shaped([s*.635,1.209,1.542],[.443,.398,.32],.7,.43,.39,'maxillary',.05);
+  shaped([s*.378,2.36,1.98],[.345,.347,.186],.90,1.037,1.87,'frontal',-.12);
+  shaped([s*.635,1.209,1.542],[.443,.398,.32],.7,.598,.39,'maxillary',.05);
   shaped([s*.212,1.566,.784],[.271,.219,.195],.81,.18,2.8,'sphenoid',-.23);
   // The ethmoid is a labyrinth of small separate air cells.
   [[1.155,1.767,.13,.112],[1.383,1.801,.116,.124],[1.61,1.81,.116,.117],[1.822,1.84,.103,.113],[1.17,1.578,.121,.091],[1.347,1.601,.095,.092],[1.54,1.627,.113,.089],[1.744,1.639,.108,.114]].forEach(([z,y,w,h],i)=>{
@@ -283,7 +328,7 @@ function makeSinuses(){
    let a=alpha*(side===viewSide?1:far)*(name==='maxillary'?cheek:1);
    group.visible=a>.006;
    if(!group.visible)continue;
-   const swelling=focus?inflame:(name==='ethmoid'&&side<0?inflame*.66:0);
+   const swelling=inflame*(side<0?1:.83)*(focus?1:name==='ethmoid'?.64:0);
    if(inside.morphTargetInfluences)inside.morphTargetInfluences[0]=swelling;
    inside.material.color.copy(blush).lerp(red,swelling);
    cavity.material.color.copy(normal).lerp(dark,swelling);
@@ -293,7 +338,7 @@ function makeSinuses(){
     if(m.transparent!==transparent){m.transparent=transparent;m.depthWrite=!transparent;m.needsUpdate=true}
     o.renderOrder=side===viewSide?0:-3;
    }
-   if(item.animate)item.animate(fill,t,a)
+   if(item.animate)item.animate(fill,t,a,swelling)
   }
  }
  return {root,update}
@@ -662,10 +707,13 @@ function makeEars(){
   for(const hidden of [opening,wound,rivulet])other.children[side.children.indexOf(hidden)].visible=false;
   const active=side.children.filter(o=>o.userData.motion);
   const rose=new T.Color(0xf49b8d),inflamed=new T.Color(0xe34135),pearlBase=pearl.color.clone(),drumRed=new T.Color(0xf4b6a3);
-  function update(swelling=0,fluid=0,tear=0,detail=0,t=0,far=0){
+  // Fade the two cutaways independently as the camera turns to the face.
+  const startOpacity=new Map([...farMaterials.keys()].map(m=>[m,m.opacity]));
+  function update(swelling=0,fluid=0,tear=0,detail=0,t=0,far=0,nearOpacity=1){
     const w=T.MathUtils.clamp(swelling,0,1),f=T.MathUtils.clamp(fluid,0,1),r=T.MathUtils.clamp(tear,0,1);
     other.visible=far>.005;
-    if(other.visible)for(const [m,p] of farMaterials)p.opacity=far*m.opacity;
+    side.visible=nearOpacity>.003;
+    if(!side.visible&&!other.visible)return;
     for(const mesh of active)mesh.morphTargetInfluences[0]=mesh.userData.motion==='swell'?w:r;
     const bulge=f*(1-.8*r);
     for(const o of press)o.morphTargetInfluences[o.morphTargetInfluences.length-1]=bulge;
@@ -673,7 +721,15 @@ function makeEars(){
     pink.color.copy(rose).lerp(inflamed,w);
     mucosa.color.setRGB(.99,.59-w*.37,.49-w*.31);
     pearl.color.copy(pearlBase).lerp(drumRed,.68*f);
-    pearl.opacity=.9-.085*detail;
+    startOpacity.set(pearl,.9-.085*detail);
+    for(const [m,fm] of farMaterials){
+      const base=startOpacity.get(m);
+      fm.opacity=base*far;fm.depthWrite=far>=.999&&base===1;
+      m.opacity=base*nearOpacity;
+      const alpha=m.opacity<.999;
+      if(m.transparent!==alpha){m.transparent=alpha;m.depthWrite=!alpha;m.needsUpdate=true}
+      m.forceSinglePass=fm.forceSinglePass=true;
+    }
     opening.visible=wound.visible=r>.005;
     rivulet.visible=r>.09;
     if(rivulet.visible){
@@ -707,201 +763,301 @@ function makeEars(){
  const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),lerp=(a,b,v)=>a+(b-a)*v;
  function smooth(t){t=clamp(t);return t*t*(3-2*t)}
  const ramp=(t,a,b)=>smooth((t-a)/(b-a));
- const settings=[
-   [[-.04,1.09,.22],[-.90,.035,.456],5.08,6.25,1,1,1,1],
-   [[-.34,1.605,1.27],[-.957,.044,.32],3.53,3.89,.36,1,1,1],
-   [[-.73,1.06,.206],[-.745,.035,.669],2.17,1.87,.28,.001,.67,.15],
-   [[-1.005,1.222,.023],[-.738,.033,.674],1.23,1.24,.19,.001,.22,.2]
+ const tau=2*Math.PI;
+ function pose(p,yaw,pitch,w,h,skin=1,sin=1,air=1,cheek=1){
+   return {target:V(...p),yaw,pitch,w,h,skin,sin,air,cheek}
+ }
+ const overview=pose([-.04,1.09,.22],-1.12,.038,5.08,6.24);
+ const shots=[
+   overview,
+   pose([0,1.73,1.64],.095,.028,2.8,3.41,.48,1,.82,1),
+   pose([-.73,1.06,.206],-.825,.035,2.12,1.86,.28,0,.64,.15),
+   pose([-1.005,1.222,.023],-.831,.032,1.21,1.23,.19,0,.22,.20)
  ];
- const views=settings.map(([p,d,w,h,skin,sin,air,cheek])=>({
-   target:V(...p),q:Q().setFromRotationMatrix(new T.Matrix4().lookAt(V(...d),V(0,0,0),Y)),
-   w,h,skin,sin,air,cheek
- }));
- function copy(v){return {...v,q:v.q.clone(),target:v.target.clone()}}
- let current=copy(views[0]),state=0,transition=null,epoch=0,frame=0,last=0,W=0,H=0,ratio=1;
- let drag=null,speed={x:0,y:0},spin=0;
+ const duration=[0,5.85,5.35,5.5], entrance=1.1;
+ const copy=p=>({...p,target:p.target.clone()});
+ const blend=(a,b,u)=>{
+  const d=copy(a);
+  for(const k of ['w','h','skin','sin','air','cheek','pitch'])d[k]=lerp(a[k],b[k],u);
+  const turn=b.yaw-a.yaw;
+  d.yaw=a.yaw+Math.atan2(Math.sin(turn),Math.cos(turn))*u;
+  d.target.lerp(b.target,u);
+  return d;
+ };
  const messages=[
-  ['Jordan’s Head','Start with <b>Sinuses</b> to see how a respiratory infection can affect the right ear.'],
-  ['Where pressure can build','Swelling can block drainage and trap mucus. The amber pocket above the eye is one example. Symptoms alone can’t pinpoint a blocked sinus.'],
-  ['Why the ear can feel blocked','The Eustachian tube connects the middle ear to the back of the nose. A swollen lining can keep it closed and trap fluid behind the eardrum.'],
-  ['How a tear can happen','Fluid from a middle ear infection can push the eardrum outward. If it tears, fluid can drain into the ear canal and the pressure may ease.']
+   ['Jordan’s Head','Drag left or right to turn the head, or up and down to tilt it. Press play to restart the tour.'],
+   ['Where pressure can build','Swelling can trap mucus. This example shows buildup above both eyes, with a little more on the right.'],
+   ['Why the ear can feel blocked','The Eustachian tube connects the middle ear to the back of the nose. Swelling can keep it closed and trap fluid behind the eardrum.'],
+   ['How a tear can happen','Fluid in the middle ear can push the eardrum outward. If it tears, fluid can drain into the ear canal and the pressure may ease.']
  ];
- // Each label is anchored in model coordinates and arranged in an outside lane.
+ const profile=[
+  ['Frontal sinus',[-.38,2.35,1.99],'tr'],['Ethmoid sinuses',[-.277,1.83,1.43],'tl'],
+  ['Sphenoid sinus',[-.212,1.56,.78],'bl'],['Maxillary sinus',[-.65,1.18,1.56],'br']
+ ];
  const annotations=[
-  [['Frontal sinus',[-.37,2.38,1.98],'tr'],['Eustachian tube',[-.6,1.075,.28],'bl']],
-  [['Frontal sinus',[-.38,2.33,1.99],'tr'],['Ethmoid sinuses',[-.277,1.83,1.43],'tl'],['Sphenoid sinus',[-.212,1.56,.78],'bl'],['Maxillary sinus',[-.65,1.18,1.56],'br']],
-  [['Middle ear',[-.924,1.35,.011],'tl'],['Swollen lining',[-.58,1.092,.314],'tr'],['Eustachian tube',[-.688,1.066,.19],'bl'],['Behind the nose',[-.25,.86,.57],'br']],
-  [['Eardrum',[-1.129,1.293,-.090],'tl'],['Middle ear',[-.917,1.355,.013],'tr'],['Possible tear',[-1.122,1.203,-.082],'bl'],['Trapped fluid',[-.95,1.183,-.018],'br']]
+  profile,
+  [['Right frontal sinus',[-.393,2.283,1.998],'tl'],['Left frontal sinus',[.393,2.259,1.998],'tr'],
+   ['Ethmoid sinuses',[-.28,1.786,1.818],'bl'],['Maxillary sinus',[.632,1.17,1.575],'br']],
+  [['Middle ear',[-.917,1.36,.018],'tl'],['Swollen lining',[-.582,1.09,.314],'tr'],
+   ['Eustachian tube',[-.688,1.066,.19],'bl'],['Behind the nose',[-.25,.86,.57],'br']],
+  [['Eardrum',[-1.129,1.293,-.090],'tl'],['Middle ear',[-.917,1.355,.013],'tr'],
+   ['Possible tear',[-1.122,1.203,-.082],'bl'],['Trapped fluid',[-.95,1.183,-.018],'br']]
  ];
  const ns='http://www.w3.org/2000/svg';
  const node=(tag,attrs,p)=>{const a=document.createElementNS(ns,tag);for(let k in attrs)a.setAttribute(k,attrs[k]);p.appendChild(a);return a};
- let labels=[];
- function putLabels(){
-   svg.replaceChildren();
-   labels=annotations[state].map(([txt,point,lane])=>{
+ const toggle=$('#play'),bars=[...document.querySelectorAll('#track span')];
+ const proj=new T.Vector3(),q=Q(),tilt=Q(),d=V(0,0,1);
+ let current=copy(overview),origin=copy(overview),stageId=1,age=0,frame=0,last=null,mode='loop',W=0,H=0,ratio=1;
+ let drag=null,velocity=0,axis='',manual=false,returning=null,labels=[],labelKey=-1,first=true;
+ const running=()=>mode!=='paused';
+ const introTime=()=>reduce.matches?0:entrance+(first?.24:0);
+ function clockTime(){return stageId?(reduce.matches?3.1:Math.max(0,age-introTime()+.1)):0}
+ function setMode(next){
+  mode=next;
+  const label=running()?'Pause tour':'Play tour';
+  toggle.setAttribute('aria-label',label);toggle.title=label;toggle.dataset.running=String(running());
+  $('#words').setAttribute('aria-live',running()?'off':'polite')
+ }
+ function setText(){
+  const show=stageId;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===show)));
+  stage.classList.toggle('focus',!!show);
+  $('#words h1').textContent=messages[show][0];
+  $('#words p').textContent=messages[show][1];
+  bars.forEach((b,i)=>b.parentNode.classList.toggle('active',show===i+1));
+  labelKey=-1;
+ }
+ function makeLabels(key){
+   labelKey=key;svg.replaceChildren();
+   labels=annotations[key].map(([txt,point,lane],idx)=>{
      const wrapper=node('g',{},svg);
-     const back=node('path',{stroke:'#f6f9f9','stroke-width':3.3,opacity:.94,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},wrapper);
-     const lead=node('path',{stroke:'#254f58','stroke-width':1.36,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},wrapper);
+     const lineAttrs={fill:'none','stroke-linecap':'round','stroke-linejoin':'round','pathLength':1};
+     const back=node('path',{...lineAttrs,stroke:'#f6f9f9','stroke-width':3.5,opacity:.94},wrapper);
+     const lead=node('path',{...lineAttrs,stroke:'#254f58','stroke-width':1.4},wrapper);
      const tip=node('path',{fill:'#164751',stroke:'#f6f9f9','stroke-width':.85,'stroke-linejoin':'round'},wrapper);
      const text=node('text',{'text-anchor':'middle','dominant-baseline':'central',class:'cancel'},wrapper);text.textContent=txt;
-     return {wrapper,back,lead,tip,text,txt,anchor:V(...point),lane}
+     return {wrapper,back,lead,tip,text,txt,anchor:V(...point),lane,idx};
    });
  }
- const proj=V(0,0,0);
- function projectLabels(fade,age,mirror){
-   svg.style.opacity=String(fade);
-   if(fade<.002)return;
-   const small=W<500||H<350, wide=W/H>1.32;
-   let size=small?12:16;
-   const full=Math.min(W,H*(state===0?1.32:state===1?1.38:1.85)),maxx=Math.max(7,(W-full)*.5);
-   
+ function projectLabels(fade,t){
+   const profileView=stageId<=1&&Math.abs(d.x)>.64;
+   const key=profileView?0:(stageId<=1?1:stageId);
+   if(key!==labelKey)makeLabels(key);
+   let readable;
+   if(stageId<=1){
+    readable=profileView?ramp(d.z,-.12,.23)*ramp(Math.abs(d.x),.64,.76):1-ramp(Math.abs(d.x),.43,.64);
+    if(d.z<-.1)readable=0;
+    readable*=1-ramp(Math.abs(d.y),.37,.74);
+   }else readable=ramp(d.dot(V(-.74,.036,.671)),.74,.88);
+   svg.style.opacity=String(fade*readable);
+   if(fade*readable<.001)return;
+   const wide=W/H>1.32,small=W<500||H<350,full=Math.min(W,H*(key===0?1.34:key===1?1.33:1.68));
+   const size=H<350?12:clamp(.0345*W,12,16);
    const sets={t:[],b:[]};
-   labels.forEach((a,i)=>{
-     proj.copy(a.anchor);if(mirror)proj.x*=-1;proj.project(camera);
-     a.x=W*(1+proj.x)/2;a.y=H*(1-proj.y)/2;
-     sets[a.lane[0]].push(a);
-     const link=state===2&&i===1?'Tube lining':a.txt;
-     const txt=state===2&&i===1&&age<1.12?link:a.txt;
-     if(a.text.textContent!==txt)a.text.textContent=txt;
-     a.wrapper.style.opacity=state===3&&(i===2||i===3)?ramp(age,i===2?2.5:.62,i===2?3.14:1.72):1;
+   labels.forEach(a=>{
+      proj.copy(a.anchor);
+      if(profileView&&d.x>0)proj.x*=-1;
+      proj.project(camera);a.x=W*(1+proj.x)/2;a.y=H*(1-proj.y)/2;
+      sets[a.lane[0]].push(a);
    });
-   for(let lane of ['t','b']){
-     const arr=sets[lane],top=lane==='t';if(arr.length>1)arr.sort((a,b)=>a.x-b.x);
-     arr.forEach((a,j)=>{
-       const right=arr.length>1?!!j:a.lane[1]==='r',sp=right?1:-1;
-       let tx=W/2+sp*full*(wide?.384:.286);
-       const block=(a.text.textContent.length*.268+.8)*(small?14:16);
-       tx=clamp(tx,maxx+block,W-maxx-block);
-       const gap=state===0?.306:state===1?.362:.294;
-       let ty=H/2+(top?-1:1)*Math.min(H*.401,Math.max(H*gap,full*(state===1?.371:state===0?.218:.235)));
-       if(state===1&&!top&&!right)ty=H*.704;
-       if(state===1&&top&&!right)ty=H*.208;
-       if(state===0&&top&&!wide)ty=H*.125;
-       if(state===3&&wide&&!top&&right)tx=W/2+full*.122;
-       if(state===2&&wide&&top&&right)tx=W/2+full*.189;
-       if(!state&&wide&&!top)ty=H*.765;
-       let ax=clamp(a.x,4,W-4),ay=clamp(a.y,4,H-4);
-       if(a.x<-1||a.x>W+1||a.y<-1||a.y>H+1){a.wrapper.style.opacity=0;return}
+   for(const lane of ['t','b']){
+     const row=sets[lane],top=lane==='t';
+     row.sort((a,b)=>a.x-b.x);
+     row.forEach((a,j)=>{
+       let index=a.idx;
+       const txt=key===2&&index===1&&t<.63?'Tube lining':a.txt;
+       if(a.text.textContent!==txt)a.text.textContent=txt;
+       let delay=(key===3?[.01,.08,1.34,.30]:key===2?[.15,.26,0,.34]:[0,.1,.2,.31])[index];
+       const v=stageId&&!reduce.matches?ramp(t,delay,delay+.355):1;
+       a.wrapper.style.opacity=String(Math.min(1,v*3.5));
+       if(!v)return;
+       let tx=W/2+(j?1:-1)*full*(wide?.35:key===1?.266:.286);
+       const pad=txt.length*size*.26+10;
+       tx=clamp(tx,pad,W-pad);
+       let ty=H/2+(top?-1:1)*H*(key===0?.334:key===1?.345:.301);
+       if(key===0&&!top&&!j)ty=H*.691;
+       if(key===0&&top&&!j)ty=H*.197;
+       if(key===1&&!top&&!j){ty=H*.784;tx=W*.285}
+       if(key===2&&wide&&top&&j)tx=W/2+full*.202;
+       if(key===3&&wide&&!top&&j)tx=W/2+full*.11;
+       if(key===1&&wide)tx=W/2+(j?1:-1)*full*(top?.31:.258);
+       const ax=a.x,ay=a.y;
+       if(ax<1||ax>W-1||ay<1||ay>H-1){a.wrapper.style.opacity=0;return}
        a.text.setAttribute('x',tx);a.text.setAttribute('y',ty);
-       const sx=tx,sy=ty+(top?1:-1)*(size*.70+5);
-       let dy=ay-sy,dx=ax-sx;const kink=small?.19:.14;
-       const my=sy+dy*kink,mx=sx;
-       const len=Math.max(.001,Math.hypot(ax-mx,ay-my));let U=(ax-mx)/len,V=(ay-my)/len;
+       const sy=ty+(top?1:-1)*(size*.64+5);
+       const my=sy+(ay-sy)*(small?.19:.14),mx=tx;
+       const len=Math.max(.001,Math.hypot(ax-mx,ay-my)),u=(ax-mx)/len,l=(ay-my)/len;
        const ll=small?8:10,wing=small?3.7:4.5;
-       let d='M '+sx+' '+sy+' L '+mx+' '+my+' L '+(ax-U*(ll-.8))+' '+(ay-V*(ll-.8));
-       a.back.setAttribute('d',d);a.lead.setAttribute('d',d);
-       a.tip.setAttribute('d','M'+ax+','+ay+'l'+(-U*ll-V*wing)+','+(-V*ll+U*wing)+'l'+2*V*wing+','+(-2*U*wing)+'Z');
-     })
+       const path='M'+tx+' '+sy+'L'+mx+' '+my+'L'+(ax-u*(ll-.5))+' '+(ay-l*(ll-.5));
+       for(const line of [a.back,a.lead]){
+         line.setAttribute('d',path);
+         line.setAttribute('stroke-dasharray',v===1?'none':v+' 1');
+       }
+       a.tip.setAttribute('opacity',ramp(v,.73,1));
+       a.tip.setAttribute('d','M'+ax+','+ay+'l'+(-u*ll-l*wing)+','+(-l*ll+u*wing)+'l'+2*l*wing+','+(-2*u*wing)+'Z');
+     });
    }
  }
- function choose(requested){
-  const v=requested===state?0:requested;
-  const now=performance.now()/1000;
-  state=v;speed.x=speed.y=0;spin=0;drag=null;
-  buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.view===v)));
-  stage.classList.toggle('focus',!!v);$('#words h1').textContent=messages[v][0];$('#words p').innerHTML=messages[v][1];
-  $('#hint span').textContent=v?'Tap again for the full head':'Tap a view to zoom in';
-  transition={a:copy(current),b:copy(views[v]),start:now,duration:reduce.matches?0:v===0?.92:1.68,free:false};
-  epoch=now+Math.max(0,transition.duration-.18);
-  putLabels();svg.style.opacity=0;resize();request();
- }
- buttons.forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.view)));
- function moveCamera(now){
-   if(!transition)return 1;
-   const {a,b,start,duration,free}=transition,t=duration?clamp((now-start)/duration):1;
-   const travel=ramp(t,.23,.92),ease=state===0?smooth(t):travel;
-   current.target.lerpVectors(a.target,b.target,ease);
-   if(!free)current.q.slerpQuaternions(a.q,b.q,smooth(t));
-   for(const key of ['skin','sin','air','cheek']){
-     let bridge=Math.max(a[key],b[key],key==='skin'?.76:.7);
-     current[key]=state===0?lerp(a[key],b[key],ease):lerp(lerp(a[key],bridge,ramp(t,0,.36)),b[key],ramp(t,.36,.95));
+ // All camera poses use yaw about world Y followed by pitch about local X.
+ // Rebuilding the orientation prevents roll, including after any number of swipes.
+ function guided(){
+   if(!stageId)return copy(overview);
+   const shot=copy(shots[stageId]),t=clockTime();
+   if(reduce.matches)return shot;
+   const pan=smooth(t/(duration[stageId]-introTime()+.1));
+   if(stageId===1){
+     shot.yaw-=.258*pan;
+     shot.pitch+=.037*Math.sin(pan*Math.PI);
+     shot.target.x=lerp(.046,-.057,pan);
+     shot.target.y+=.048*Math.sin(pan*Math.PI);
+     shot.w-=.10*pan;shot.h-=.11*pan;
+   }else{
+     shot.yaw-=pan*.052;
+     shot.target.y+=.012*Math.sin(pan*Math.PI);
+     shot.target.z-=pan*(stageId===2?.029:.018);
    }
-   for(const k of ['h','w']){
-     const out=Math.max(a[k]*1.06,views[0][k]*.95);
-     current[k]=state===0?lerp(a[k],b[k],ease):lerp(lerp(a[k],out,ramp(t,0,.365)),b[k],ramp(t,.365,1));
-   }
-   if(t>=1)transition=null;
-   return ramp(t,.81,1)
+   const u=clamp((age-(first?.24:0))/entrance);
+   if(u>=1)return shot;
+   const full=copy(overview);
+   full.w*=.957;full.h*=.957;
+   // Pull away from the old target before entering the next cutaway.
+   if(u<.355)return blend(origin,full,smooth(u/.355));
+   return blend(full,shot,ramp(u,.355,1));
  }
+ function begin(v,how){
+   origin=copy(current);age=0;first=false;stageId=v;
+   drag=null;velocity=0;manual=false;returning=null;last=null;
+   setMode(how);setText();request()
+ }
+ function home(){
+   begin(0,'paused');
+   returning={from:copy(current),time:0,length:.54,home:true};
+ }
+ function togglePlay(){
+   if(running()){
+     setMode('paused');last=null;request();return;
+   }
+   if(stageId===0||age>=duration[stageId]-.01){begin(stageId%3+1,'loop');return}
+   if(manual){
+     manual=false;returning={from:copy(current),time:0,length:.52,home:false};
+   }
+   drag=null;velocity=0;last=null;setMode('loop');request()
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>begin(+b.dataset.view,mode==='loop'?'loop':'once')));
+ toggle.addEventListener('click',togglePlay);
+ $('#center').addEventListener('click',home);
+ document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.closest('button'))return;
+   if(e.code==='Space'){e.preventDefault();togglePlay()}
+   if(e.key==='Home'){e.preventDefault();home()}
+ });
  function request(){if(!frame&&!document.hidden)frame=requestAnimationFrame(paint)}
- function rotate(x,y){
-  let delta=Q().setFromAxisAngle(Y,-x).multiply(Q().setFromAxisAngle(X,-y));
-  current.q.multiply(delta).normalize()
+ function turn(axis,amount){
+  if(axis==='x'){current.yaw=(current.yaw-amount)%tau}
+  else{
+    current.pitch=clamp(current.pitch+amount,-1.19,1.19);
+    if(Math.abs(current.pitch)>=1.19)velocity=0;
+  }
  }
  function paint(ts){
   frame=0;
-  const now=ts/1000,dt=Math.min(.05,Math.max(0,now-last));last=now;
+  const dt=last===null?0:clamp((ts-last)/1000,0,.55);last=ts;
   if(W<4||H<4)return;
-  const ease=moveCamera(now);
-  if(!drag&&Math.hypot(speed.x,speed.y)>.015){
-   rotate(speed.x*dt,speed.y*dt);
-   const decay=Math.exp(-dt*2.78);speed.x*=decay;speed.y*=decay;spin=now;
-  }else if(!drag){speed.x=speed.y=0}
-  const q=current.q,d=Z.clone().applyQuaternion(q),scl=Math.max(current.h,current.w/ratio);
+  if(!returning&&running()){
+   age+=dt;
+   if(age>=duration[stageId]){
+     if(mode==='loop')begin(stageId%3+1,'loop');
+     else{age=duration[stageId];setMode('paused')}
+   }
+  }
+  let fade=stageId&&!reduce.matches?ramp(age,introTime()-.15,introTime()+.05):1;
+  if(returning){
+    if(returning.home||running())returning.time+=dt;
+    const u=reduce.matches?1:smooth(returning.time/returning.length);
+    current=blend(returning.from,guided(),u);fade*=ramp(u,.68,1);
+    if(u===1)returning=null;
+  }else if(manual){
+    if(!drag&&Math.abs(velocity)>.028){
+      const damp=Math.exp(-dt*4.25);
+      turn(axis,velocity*(1-damp)/4.25);velocity*=damp
+    }else if(!drag)velocity=0
+  }else current=guided();
+  q.setFromAxisAngle(Y,current.yaw).multiply(tilt.setFromAxisAngle(X,-current.pitch));
+  d.set(0,0,1).applyQuaternion(q);
+  const scl=Math.max(current.h,current.w/ratio);
   camera.left=-(camera.right=scl*ratio/2);camera.bottom=-(camera.top=scl/2);
   camera.quaternion.copy(q);camera.position.copy(current.target).addScaledVector(d,14);
   camera.updateProjectionMatrix();camera.updateMatrixWorld(true);
   sun.position.set(4.5,7,5.5).applyQuaternion(q);fill.position.set(-6,.8,4).applyQuaternion(q);rim.position.set(-2,4,-4).applyQuaternion(q);
-  const elapsed=reduce.matches?4.6:Math.max(0,now-epoch);
-  // Each transition plays once, then holds the result for inspection.
+  const t=clockTime(),enter=reduce.matches?1:ramp(age,.23,.955);
   let swelling=0,earFill=0,sinusFill=0,tear=0,red=0;
-  if(state===1){red=ramp(elapsed,.02,1.42);sinusFill=ramp(elapsed,.55,2.85)}
-  if(state===2){swelling=ramp(elapsed,.23,2.24);earFill=.52*ramp(elapsed,1.59,3.38);red=1}
-  if(state===3){swelling=1;earFill=.52+.48*ramp(elapsed,.13,2.34)-.28*ramp(elapsed,2.83,4.36);tear=ramp(elapsed,2.43,2.92);red=1}
-  const nearSide=d.x>.01?1:-1,other=1-ramp(Math.abs(d.x),.18,.64);
-  
-  const t=Math.min(elapsed,5.8);
+  if(stageId===1){red=ramp(t,.01,.78);sinusFill=ramp(t,.16,1.52)}
+  if(stageId===2){swelling=ramp(t,.12,1.12);earFill=.52*ramp(t,.77,1.82);red=enter}
+  if(stageId===3){
+    swelling=enter;earFill=.52*enter+.48*ramp(t,.07,1.25)-.28*ramp(t,1.53,2.38);
+    tear=ramp(t,1.32,1.58);red=enter
+  }
+  const nearSide=d.x>.001?1:-1,other=1-ramp(Math.abs(d.x),.266,.642),both=stageId<2;
   head.apply(current.skin,1-current.skin);
-  const which=state===0?nearSide:-1;
-  sinuses.update(red,sinusFill,t,current.sin,other*(state>1?.22:1),current.cheek,which);
+  sinuses.update(red,sinusFill,t,current.sin,other*(both?1:.22),current.cheek,both?nearSide:-1);
   air.update(.66*red,current.air,other,t);
-  ears.update(swelling,earFill,tear,state>=2?1:0,t,state===0?(nearSide>0?1:other):0);
-  ears.root.children[0].visible=state!==0||d.x<.49;
+  const frontMask=ramp(current.w,2.2,2.56);
+  const rightAlpha=1-frontMask*(1-ramp(-d.x,.239,.538));
+  const leftAlpha=frontMask*ramp(d.x,.239,.538);
+  ears.update(swelling,earFill,tear,both?0:1,Math.max(0,t-1.37)*1.6,leftAlpha,rightAlpha);
   renderer.clear(true,true,true);renderer.render(backdrop,camera);renderer.clearDepth();renderer.render(organs,camera);
-  const busy=drag||speed.x||speed.y;
-  const fade=!spin?1:busy?0:ramp(now-spin,.12,.42);
-  // Hide labels when the user turns a cut surface away from the camera.
-  const aim=Z.clone().applyQuaternion(views[state].q);
-  if(state===0)aim.x=Math.sign(d.x||-1)*Math.abs(aim.x);
-  const readable=ramp(d.dot(aim),.59,.76)*ramp(Y.clone().applyQuaternion(current.q).y,.15,.58);
-  projectLabels(ease*fade*readable,elapsed,state===0&&d.x>0);
-  if(transition||(!reduce.matches&&state&&elapsed<5.85)||(!drag&&(speed.x||speed.y))||(spin&&!busy&&now-spin<.46))request()
+  projectLabels(fade,t);
+  for(let i=0;i<3;i++){
+   const k=i+1<stageId?1:i+1===stageId?clamp(age/duration[stageId]):0;
+   bars[i].style.transform='scaleX('+k+')'
+  }
+  if(running()||returning?.home||(!drag&&velocity))request();
  }
  function resize(){
-  W=stage.clientWidth;H=stage.clientHeight;ratio=W/Math.max(1,H);
-  const pixel=Math.min(devicePixelRatio||1,2.5,Math.sqrt(2850000/(W*H)));
-  renderer.setPixelRatio(pixel);renderer.setSize(W,H,false);svg.setAttribute('viewBox','0 0 '+W+' '+H);request()
+   const nw=stage.clientWidth,nh=stage.clientHeight;
+   if(!nw||!nh)return;
+   W=nw;H=nh;ratio=W/H;
+   const pixel=Math.min(devicePixelRatio||1,2,Math.sqrt(2340000/(W*H)));
+   renderer.setPixelRatio(pixel);renderer.setSize(W,H,false);
+   svg.setAttribute('viewBox','0 0 '+W+' '+H);request()
  }
  function down(e){
-  if(!e.isPrimary||e.button!==0||e.target.closest('button,nav'))return;
-  if(transition)transition.free=true;
-  stage.setPointerCapture(e.pointerId);speed.x=speed.y=0;
-  drag={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId};
-  spin=performance.now()/1000;request()
+   if(!e.isPrimary||e.button!==0||e.target.closest('button,nav,#transport'))return;
+   stage.setPointerCapture(e.pointerId);velocity=0;axis='';
+   drag={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId};
+   request()
  }
  function move(e){
-  if(!drag||drag.id!==e.pointerId)return;
-  const k=Math.PI*1.29/Math.max(245,Math.min(W,H)),dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;
-  let dt=clamp((e.timeStamp-drag.t)/1000,.006,.088);
-  rotate(dx,dy);
-  speed.x=lerp(speed.x,clamp(dx/dt,-16,16),.56);speed.y=lerp(speed.y,clamp(dy/dt,-16,16),.56);
-  drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;
-  spin=performance.now()/1000;request()
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!axis){
+    if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;
+    axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';
+    setMode('paused');manual=true;returning=null;
+   }
+   const scale=Math.PI/Math.max(260,Math.min(W,H));
+   const angle=axis==='x'?dx*scale*1.08:dy*scale*.85;
+   const dt=clamp((e.timeStamp-drag.t)/1000,.009,.096);
+   velocity=lerp(velocity,clamp(angle/dt,-8.2,8.2),.54);
+   turn(axis,angle);
+   drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;
+   request()
  }
  function finish(e){
-  if(!drag||drag.id!==e.pointerId)return;
-  if(e.timeStamp-drag.t>90||reduce.matches||e.type==='pointercancel')speed.x=speed.y=0;
-  spin=performance.now()/1000;drag=null;request()
+   if(!drag||drag.id!==e.pointerId)return;
+   if(e.timeStamp-drag.t>75||reduce.matches||e.type==='pointercancel')velocity=0;
+   drag=null;last=null;request()
  }
- document.querySelector('main').addEventListener('pointerdown',down);
+ $('main').addEventListener('pointerdown',down);
  stage.addEventListener('pointermove',move);
- for(const e of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(e,finish);
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])stage.addEventListener(name,finish);
  stage.addEventListener('contextmenu',e=>e.preventDefault());
  window.addEventListener('resize',resize);
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()});
- canvas.addEventListener('webglcontextrestored',()=>request());
- putLabels();resize();
+ document.addEventListener('visibilitychange',()=>{last=null;if(!document.hidden)request()});
+ canvas.addEventListener('webglcontextrestored',()=>{last=null;request()});
+ reduce.addEventListener?.('change',()=>request());
+ setText();setMode('loop');resize();
 })();
 
 </script>
