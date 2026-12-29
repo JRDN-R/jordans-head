@@ -7,7 +7,8 @@ The guided tour starts automatically and loops through **Sinuses**, **Ear tube**
 - Press **Pause** to freeze the camera, arrows and animation. **Play** resumes the tour.
 - Swipe horizontally to turn the head or vertically to tilt it. Each swipe follows one axis and pauses playback.
 - Pinch or double-tap the area you want to see. While zoomed in, move two fingers together to pan. The **+** and **−** buttons, keyboard and mouse wheel also control zoom. Zooming pauses the tour.
-- Tap the crosshair to return to the centered overview. Press **Play** to start again.
+- Tap the crosshair to see the whole head. Press **Play** to start again.
+- Tap **spin ‘em 😮‍💨** or make two quick swipes along the same axis to trigger a short animated gag. The head spins, closes its eyes and flings green droplets. The controls lock briefly, then the tour returns to the same view, zoom and playback state.
 
 ![Side view of the sinuses and middle ear](share.png)
 
@@ -15,7 +16,7 @@ The animations illustrate one possible sequence during a respiratory infection. 
 
 ## Run offline
 
-Download `index.html` and open it in a browser with JavaScript and WebGL. The file includes the 3D engine, geometry and animations. No build step or network connection is required. With reduced motion enabled, the tour advances between still cutaways.
+Download `index.html` and open it in a browser with JavaScript and WebGL. The file includes the 3D engine, geometry and animations. No build step or network connection is required. With reduced motion enabled, the tour advances between still cutaways. A spin you trigger uses one slower turn and less wobble.
 
 ## Anatomy references
 
@@ -27,6 +28,6 @@ Download `index.html` and open it in a browser with JavaScript and WebGL. The fi
 
 ## Credits
 
-The outer head uses the [Infinite head scan by Lee Perry-Smith](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith), Infinite-Realities, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). It was recentered and adapted with ambient occlusion, a new surface material and cutaway rendering. The internal structures are illustrative meshes.
+The outer head uses an optimized version of the supplied Jordan portrait mesh and textures. The internal structures are illustrative meshes. The spin sequence is a visual joke.
 
-[Three.js r161](https://github.com/mrdoob/three.js/tree/r161) is distributed under the MIT license. [Inter](https://rsms.me/inter/) is distributed under the SIL Open Font License 1.1. Both licenses and the model credits are included in `index.html`.
+[Three.js r161](https://github.com/mrdoob/three.js/tree/r161) is distributed under the MIT license. [Inter](https://rsms.me/inter/) is distributed under the SIL Open Font License 1.1. [meshoptimizer](https://github.com/zeux/meshoptimizer) is distributed under the MIT license. The licenses and model credits are included in `index.html`.
