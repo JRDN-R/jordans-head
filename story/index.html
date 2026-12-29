@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f9f9">
+<title>Jordan’s Head</title>
+<meta name="description" content="Spin the head or follow the 3D tour from the sinuses to the eardrum.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jrdn-r.github.io/jordans-head/story/">
+<meta property="og:title" content="Jordan’s Head">
+<meta property="og:description" content="Spin the head or follow the 3D tour from the sinuses to the eardrum.">
+<meta property="og:image" content="https://jrdn-r.github.io/jordans-head/sinus-story.jpg">
+<meta property="og:image:secure_url" content="https://jrdn-r.github.io/jordans-head/sinus-story.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jordan’s Head, The Sinus Story. A dizzy Jordan with stars circling his head.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jordan’s Head">
+<meta name="twitter:description" content="Spin the head or follow the 3D tour from the sinuses to the eardrum.">
+<meta name="twitter:image" content="https://jrdn-r.github.io/jordans-head/sinus-story.jpg">
+<meta name="twitter:image:alt" content="Jordan’s Head, The Sinus Story. A dizzy Jordan with stars circling his head.">
+<link rel="canonical" href="https://jrdn-r.github.io/jordans-head/story/">
+<link rel="image_src" href="https://jrdn-r.github.io/jordans-head/sinus-story.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="/jordans-head/icon.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/jordans-head/icon.png">
+<script src="/jordans-head/three-r161.js" defer></script>
+<script src="/jordans-head/jordan-6.js" defer></script>
+<style>
+@font-face{font-family:AtlasUI;src:url(/jordans-head/inter.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;--ink:#162f39;--blue:#006f71;--soft:#46616a;--side:clamp(12px,4vw,36px);--back:#f6f9f9}
+html,body{padding:0;margin:0;width:100%;height:100%;overscroll-behavior:none;background:var(--back);color:var(--ink);font-family:AtlasUI,"Helvetica Neue",Arial,sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+main{height:100%;height:100dvh;width:100%;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;padding:max(env(safe-area-inset-top),13px) max(env(safe-area-inset-right),0px) max(env(safe-area-inset-bottom),14px) max(env(safe-area-inset-left),0px)}
+nav{display:flex;align-items:stretch;max-width:535px;width:calc(100% - 2*var(--side));margin:0 auto;gap:3px;padding:4px;background:#fff;border:1px solid #dbe5e6;box-shadow:0 4px 15px #163d4910;border-radius:19px}
+button{border:none;appearance:none;-webkit-appearance:none;background:none;border-radius:15px;display:flex;justify-content:center;align-items:center;min-width:0;gap:clamp(5px,1.2vw,10px);padding:0 1px;height:clamp(46px,6.5vh,54px);flex:1;color:#25404b;font:600 clamp(13px,3.45vw,16px)/1.2 AtlasUI,Arial,sans-serif;letter-spacing:normal;cursor:pointer;transition:color .2s,background .25s,transform .26s;touch-action:manipulation}
+button svg{width:clamp(20px,5.8vw,25px);height:auto;overflow:visible;fill:none;stroke:currentColor;color:var(--blue);stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+button:active{transform:scale(.96)}
+@media(hover:hover){button[aria-pressed=false]:hover{background:#edf6f6}}
+button[aria-pressed=true]{background:#076e71;color:#fff}
+button[aria-pressed=true] svg{color:#fff}
+#stage{position:relative;min-height:0;min-width:0;overflow:hidden;cursor:grab;touch-action:none;isolation:isolate;-webkit-touch-callout:none}
+#stage:active{cursor:grabbing}
+#stage>canvas,#pointers{display:block;position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none}
+#pointers{overflow:visible}
+#stage.focus canvas{mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 88%,transparent);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 88%,transparent)}
+#stage:not(.focus) canvas{mask-image:linear-gradient(to bottom,#000 91%,transparent);-webkit-mask-image:linear-gradient(to bottom,#000 91%,transparent)}
+
+#callouts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#callouts span{display:block;position:absolute;white-space:nowrap;line-height:1.25;color:#153944;background:rgba(255,255,255,.97);border-radius:7px;padding:5px 8px;box-shadow:0 1px 4px rgba(21,51,58,.10),0 0 0 1px rgba(30,70,80,.055);font-size:clamp(12px,3.36vw,15px);font-weight:580;letter-spacing:normal;text-align:center}
+#transport{width:min(100%,385px)!important;gap:clamp(7px,2.9vw,15px)!important}
+#zoom{display:flex;align-items:center;height:44px;background:#fff;border:1px solid #d7e4e6;border-radius:24px;box-shadow:0 2px 7px #09303a0d}
+#transport #zoom button{height:44px;flex:0 0 44px;width:44px;box-shadow:none;background:transparent;border:0}
+#transport #zoom button:disabled{opacity:.3;cursor:default}
+#transport #zoom button svg{width:19px}
+#zoom:before{content:"";height:18px;width:1px;background:#d7e4e6;order:1}
+#plus{order:2}
+@media(max-height:520px) and (orientation:landscape){#track{display:none!important}#transport{justify-content:space-between;gap:4px!important}}
+@media(max-width:350px){#callouts span{padding:5px 6px;font-size:11.5px}}
+
+footer{width:min(100%,720px);align-self:end;margin:auto;display:grid;justify-items:center;text-align:center;padding:0 var(--side);touch-action:none}
+#words{min-height:115px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1,p{margin:0}
+h1{font-size:clamp(22px,5.45vw,31px);font-weight:650;letter-spacing:-.01em;line-height:1.14;text-wrap:balance}
+p{max-width:56ch;margin-top:9px;color:var(--soft);font-size:clamp(14px,3.72vw,17px);line-height:1.42;letter-spacing:normal;text-wrap:balance}
+b{font-weight:600;color:var(--blue)}
+
+#transport{display:flex;width:min(100%,330px);align-items:center;gap:17px;margin:10px auto 0}
+#transport button{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#fff;box-shadow:0 2px 7px #09303a0d;border:1px solid #d7e4e6}
+#transport button svg{width:23px;height:23px;stroke-width:1.8}
+#transport #play{background:var(--blue);border:1px solid #076c70}
+#play svg{color:white;fill:currentColor;stroke:none}
+#play[data-running=true] .start,#play[data-running=false] .stop{display:none}
+#transport button:active{transform:scale(.91)}
+#track{flex:1;display:flex;gap:5px;align-items:center}
+#track i{display:block;flex:1;height:5px;border-radius:7px;overflow:hidden;background:#d2e2e4}
+#track span{display:block;width:100%;height:100%;background:#087e7e;border-radius:6px;transform-origin:0 50%;transform:scaleX(0)}
+#track i.active{background:#afcfce}
+@media(max-width:359px){#transport{gap:13px}}
+@media(max-height:710px){#transport{margin-top:6px}#transport button{width:44px;height:44px;flex-basis:44px}}
+@media(max-height:520px) and (orientation:landscape){
+ #transport{gap:10px;margin:14px 0 0;width:100%}
+ #transport button{width:44px;height:44px;flex-basis:44px}
+}
+#failure{display:none;padding:20px;font-size:17px;margin-top:10vh;text-align:center}
+@media(min-width:750px) and (min-height:701px){main{padding-top:max(23px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}#words{min-height:96px}}
+@media(max-width:359px){:root{--side:9px}button{font-size:12px;gap:4px}button svg{width:18px}p{font-size:14px}}
+@media(max-height:710px){main{padding-top:max(7px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}h1{font-size:22px}#words{min-height:91px}p{font-size:14px;line-height:1.32;margin-top:6px}}
+@media(max-height:520px) and (orientation:landscape){
+ main{grid-template-columns:minmax(0,1fr) clamp(218px,32vw,335px);grid-template-rows:auto minmax(0,1fr);padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+ nav{grid-column:1/-1;grid-row:1;height:48px;max-width:460px}
+ button{height:auto;font-size:14px}button svg{width:21px}
+ #stage{grid-column:1;grid-row:2}footer{grid-column:2;grid-row:2;text-align:left;align-self:center;justify-items:start;padding:0 12px 0 7px}
+ #words{align-items:flex-start}
+ h1{font-size:clamp(18px,2.5vw,24px)}p{font-size:clamp(13px,1.65vw,16px)}
+ #callouts span{font-size:12px;padding:4px 7px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+footer{position:relative}
+#transport,#track{width:min(100%,381px)!important}
+#track{margin-top:7px;gap:6px;flex:none}
+#track i{height:3px}
+#transport{justify-content:space-between;gap:clamp(6px,2.9vw,18px)!important;margin-top:12px}
+#transport #spin{flex:1;border-radius:30px;width:auto;background:#e1f4f1;border-color:#c3e6e1;color:#025f61;font-size:clamp(14px,3.65vw,16px);font-weight:620;white-space:nowrap;letter-spacing:0}
+#transport #spin svg{width:20px;stroke-width:1.9}
+#spin .emoji{display:inline-block;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;font-size:1.16em;vertical-align:-.06em;line-height:1}
+#status{display:none;grid-area:1/1;align-items:center;justify-content:center;gap:7px;color:var(--blue);font-size:16px;font-weight:600}
+#status svg{width:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:2}
+#words{grid-area:1/1}
+nav,#transport,#words{transition:opacity .24s}
+main.spinning{touch-action:none;user-select:none}
+.spinning #stage{cursor:default}
+.spinning nav,.spinning #transport{opacity:.33;pointer-events:none}
+.spinning #words{visibility:hidden;opacity:0;pointer-events:none}
+.spinning #status{display:flex}
+#spin .emoji.fallback{display:inline-block;color:transparent;font-size:0;width:24px;height:21px;line-height:0;vertical-align:middle;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 23'%3E%3Cdefs%3E%3CradialGradient id='a' cx='.4' cy='.3' r='.7'%3E%3Cstop stop-color='%23ffea74'/%3E%3Cstop offset='1' stop-color='%23ffab22'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='11' cy='11' r='10.5' fill='url(%23a)'/%3E%3Cpath d='M4 9q2 3.6 4.8 0m3.5 0q2.3 3.6 4.7 0' stroke='%23543420' fill='none' stroke-linecap='round' stroke-width='1.7'/%3E%3Cellipse cx='11' cy='15.5' rx='1.8' ry='2.2' fill='%23553820'/%3E%3Cpath d='M13 15l6.5-1a3.6 3.6 0 0 1 6 .5c4 2 1.5 6-1.8 5.1-2 3.5-6 1.5-5.8-1L13 16Z' fill='%23fff' stroke='%238fc7d0' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat}
+
+.spinning #track{display:flex;gap:0}
+.spinning #track i{border-radius:0;background:#c5dddc}
+.spinning #track i:first-child{border-radius:6px 0 0 6px}
+.spinning #track i:last-child{border-radius:0 6px 6px 0}
+.spinning #track span{border-radius:0}
+@media(max-width:356px){#transport{gap:5px!important}#transport #spin svg{display:none}#transport #spin{font-size:13px}}
+@media(max-height:710px){#track{margin-top:4px}#transport{margin-top:7px}}
+@media(max-height:520px) and (orientation:landscape){
+ #transport{display:grid;grid-template-columns:44px 91px 44px;grid-template-rows:auto auto;gap:9px 4px!important;justify-content:space-between;margin-top:10px}
+ #transport #spin{grid-column:1/-1;grid-row:2;justify-self:stretch;height:40px}
+ #transport #center{grid-column:3;grid-row:1;justify-self:end}
+ #transport #zoom{grid-column:2;grid-row:1}
+ #status{justify-self:center}
+}
+@media(prefers-reduced-motion:reduce){nav,#transport,#words{transition:none}}
+</style>
+<noscript><style>main{display:none}body{height:100dvh;display:grid;align-content:center;justify-items:center;background:#fff;text-align:center}.cover{width:min(100%,900px);height:auto;max-height:70dvh;object-fit:contain}.hint{margin:1.2rem;font:16px/1.4 system-ui;color:#254f58}</style></noscript>
+</head>
+<body>
+<noscript><img class="cover" src="/jordans-head/sinus-story.jpg" width="1200" height="630" alt="Jordan’s Head, The Sinus Story"><p class="hint">Enable JavaScript to rotate the head and explore the sinuses in 3D.</p></noscript>
+<main>
+<nav aria-label="Guided views">
+<button data-view="1" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M12.1 10C10.4 8.5 5 10 5.5 6.6c.3-2.2 3-3.9 4.8-3.2 2.2.7 1.6 4.5 1.8 6.6Zm3.8 0C17.6 8.5 23 10 22.5 6.6c-.3-2.2-3-3.9-4.8-3.2-2.2.7-1.6 4.5-1.8 6.6ZM9 13.3c3 0 .4 9.8-2.1 10.2C3.7 24 2.8 20.8 3.3 18 4 15 6 13.2 9 13.3Zm10 0c-3 0-.4 9.8 2.1 10.2 3.2.5 4.1-2.7 3.6-5.5-.7-3-2.7-4.8-5.7-4.7ZM13.8 12.5v5.4M11.5 22.2q2.5 2 5 0"/></svg>Sinuses</button>
+<button data-view="2" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="6.1" cy="20.6" rx="3.1" ry="5.6" transform="rotate(-40 6.1 20.6)"/><path d="M3.3 15.9C10 13.2 14.3 9.7 18.8 3.1M9.7 24.6C13 18.8 18.6 13.6 25.4 11M10 17.3l9-8M19 3.2Q24.4 4.2 25.4 11"/></svg>Ear tube</button>
+<button data-view="3" aria-pressed="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6.3 10a8 8 0 0 1 15.9.1c0 5.4-4.3 6.4-5.5 10.4-1.7 6.2-8.1 6.5-9.3.7M9.8 10.1a4.5 4.5 0 1 1 8.9.7c-.1 1.8-1.4 2.8-2.9 4.4M10 10c2.7 0 3.6 1.6 3.6 3.1 0 2.5-3.4 2.1-3.4 4.3"/></svg>Eardrum</button>
+</nav>
+<div id="stage" role="img" aria-label="Rotatable, zoomable 3D cutaway of the four sinus groups, the Eustachian tube and the right middle ear">
+<canvas id="model"></canvas><svg aria-hidden="true" id="pointers"></svg><div id="callouts" aria-hidden="true"></div>
+<div id="failure">This interactive model needs WebGL. Open the HTML file in a browser with 3D graphics enabled.</div>
+
+</div>
+<footer>
+<div id="words" aria-live="off" aria-atomic="true"><h1>Jordan’s Head</h1><p>Follow the three views or drag the model to explore it at your own pace.</p></div>
+<div id="status" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Spinning…</div>
+<div id="track" aria-hidden="true"><i><span></span></i><i><span></span></i><i><span></span></i></div>
+<div id="transport" role="group" aria-label="Tour controls">
+ <button id="play" aria-label="Pause tour" title="Pause tour" data-running="true"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="stop"><rect x="5" y="4" width="5" height="16" rx="1.3"/><rect x="14" y="4" width="5" height="16" rx="1.3"/></g><path class="start" d="M6 4.7c0-1.15 1.25-1.9 2.25-1.3l12.1 7.35c.95.57.95 1.93 0 2.5l-12.1 7.35c-1 .6-2.25-.15-2.25-1.3z"/></svg></button>
+ <button id="spin" type="button" aria-label="spin ‘em 😮‍💨" title="Spin the head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8a8 8 0 0 0-14-1l-1.6 3M3 5l.4 5 5-.4M5 16a8 8 0 0 0 14 1l1.6-3M21 19l-.4-5-5 .4"/></svg><span>spin ‘em <span class="emoji">😮‍💨</span></span></button>
+ <div id="zoom" role="group" aria-label="Zoom controls">
+ <button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+ <button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+ </div>
+ <button id="center" aria-label="Back to center" title="Back to center"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5v4m0 13v4M1.5 12h4m13 0h4"/></svg></button>
+</div>
+</footer>
+</main>
+</body></html>

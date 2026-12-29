@@ -1,6 +1,6 @@
 # Jordan’s Head
 
-[Open the interactive model](https://jrdn-r.github.io/jordans-head/)
+[Open the interactive model](https://jrdn-r.github.io/jordans-head/story/)
 
 The guided tour starts automatically and loops through **Sinuses**, **Ear tube** and **Eardrum**. Select a section to jump there.
 
@@ -14,9 +14,13 @@ The guided tour starts automatically and loops through **Sinuses**, **Ear tube**
 
 The animations illustrate one possible sequence during a respiratory infection. The example shows green mucus in all four sinus groups, with the greatest buildup above the eyes, especially on the right. The first view turns to show the deeper sphenoid sinus. The color and distribution are illustrative. The cutaways combine structures at different depths and enlarge small features for clarity. This model cannot identify an individual blockage or confirm an eardrum injury.
 
+## Share the tour
+
+Send [the story link](https://jrdn-r.github.io/jordans-head/story/) to share the viewer. The page includes the preview title and image before any scripts run. The 3D model loads separately when someone opens the link.
+
 ## Run offline
 
-Download `index.html` and open it in a browser with JavaScript and WebGL. The file includes the 3D engine, geometry and animations. No build step or network connection is required. With reduced motion enabled, the tour advances between still cutaways. A spin you trigger uses one slower turn and less wobble.
+Download [Jordans-Head.html](https://jrdn-r.github.io/jordans-head/Jordans-Head.html) and open it in a browser with JavaScript and WebGL. The file includes the 3D engine, geometry and animations. No build step or network connection is required. With reduced motion enabled, the tour advances between still cutaways. A spin you trigger uses one slower turn and less wobble.
 
 ## Anatomy references
 
@@ -30,4 +34,4 @@ Download `index.html` and open it in a browser with JavaScript and WebGL. The fi
 
 The outer head uses the supplied Jordan portrait mesh, reshaped and textured using the six reference views. The internal structures are illustrative meshes. The spin sequence is a visual joke.
 
-[Three.js r161](https://github.com/mrdoob/three.js/tree/r161) is distributed under the MIT license. [Inter](https://rsms.me/inter/) is distributed under the SIL Open Font License 1.1. [meshoptimizer](https://github.com/zeux/meshoptimizer) is distributed under the MIT license. The licenses and model credits are included in `index.html`.
+[Three.js r161](https://github.com/mrdoob/three.js/tree/r161) is distributed under the MIT license. [Inter](https://rsms.me/inter/) is distributed under the SIL Open Font License 1.1. [meshoptimizer](https://github.com/zeux/meshoptimizer) is distributed under the MIT license. The licenses and model credits are included in `Jordans-Head.html` and `jordan-6.js`.
