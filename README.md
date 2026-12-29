@@ -10,7 +10,7 @@ The guided tour starts automatically and loops through **Sinuses**, **Ear tube**
 - Tap the crosshair to face forward. The sinuses remain faintly visible. Zoom in to reveal the cavities, then zoom out to restore the portrait. Press **Play** to restart the tour.
 - Tap **spin ‘em 😮‍💨** or make two quick swipes along the same axis to trigger a short animated gag. The head spins, closes its eyes and flings green droplets. The controls lock briefly, then the tour returns to the same view, zoom and playback state.
 
-![Side view of the sinuses and middle ear](share.png)
+![Jordan’s Head, The Sinus Story](share.png)
 
 The animations illustrate one possible sequence during a respiratory infection. The example shows green mucus in all four sinus groups, with the greatest buildup above the eyes, especially on the right. The first view turns to show the deeper sphenoid sinus. The color and distribution are illustrative. The cutaways combine structures at different depths and enlarge small features for clarity. This model cannot identify an individual blockage or confirm an eardrum injury.
 
