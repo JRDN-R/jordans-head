@@ -1512,7 +1512,7 @@ function makeHalo(){
   [['Middle ear',[-.917,1.36,.018],'tl'],['Swollen lining',[-.582,1.09,.314],'tr'],
    ['Eustachian tube',[-.688,1.066,.19],'bl'],['Behind the nose',[-.25,.86,.57],'br']],
   [['Eardrum',[-1.129,1.293,-.090],'tl'],['Middle ear',[-.917,1.355,.013],'tr'],
-   ['Possible tear',[-1.122,1.203,-.082],'bl'],['Trapped fluid',[-.95,1.183,-.018],'br']]
+   ['Tear',[-1.122,1.203,-.082],'bl'],['Trapped fluid',[-.95,1.183,-.018],'br']]
  ];
  const ns='http://www.w3.org/2000/svg';
  const node=(tag,attrs,p)=>{const a=document.createElementNS(ns,tag);for(let k in attrs)a.setAttribute(k,attrs[k]);p.appendChild(a);return a};
